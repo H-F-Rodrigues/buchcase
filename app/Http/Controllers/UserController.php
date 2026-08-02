@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 class UserController extends Controller {
     public function show() {
@@ -53,5 +54,68 @@ class UserController extends Controller {
         }
 
         return redirect('/users')->with('success', 'User created successfully!');
+    }
+
+    public function edit($id) {
+        $user = User::find($id);
+
+        if ($user->id !== auth()->id()) {
+            abort(403, 'This user does not belong to you');
+        }
+
+        return view('edit', ['user' => $user]);
+    }
+
+    public function update(Request $request, $id) {
+        $user = User::find($id);
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => [
+                'required',
+                'email',
+                'max:255',
+                \Illuminate\Validation\Rule::unique('users')->ignore($user->id),
+            ],
+            'password' => 'nullable|min:8|confirmed',
+            'photo' => 'nullable|image|mimes:jpeg,png|max:2048'
+        ]);
+
+        $data = [
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+        ];
+
+        if (!empty($validated['password'])) {
+            $data['password'] = $validated['password'];
+        }
+        if ($request->hasFile('photo')) {
+            if ($user->photo && Storage::disk('public')->exists($user->photo)) {
+                Storage::disk('public')->delete($user->photo);
+            }
+            $data['photo'] = $request->file('photo')->store('profile_photos', 'public');
+        }
+
+        $user->update($data);
+
+        return redirect("/users/dashboard")->with('success', 'Informations updated successfully!');
+    }
+
+    public function delete($id) {
+        $user = User::find($id);
+
+        if ($user->id !== auth()->id()) {
+            abort(403, 'This user does not belong to you');
+        }
+
+        if ($user->photo && Storage::disk('public')->exists($user->photo)) {
+            Storage::disk('public')->delete($user->photo);
+        }
+
+        User::destroy($id);
+
+        Auth::logout();
+
+        return redirect("/login")->with('success', 'Account excluded successfully!');
     }
 }

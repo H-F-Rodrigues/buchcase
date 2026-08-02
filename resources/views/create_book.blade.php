@@ -1,74 +1,79 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create New Book</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; }
-        div { margin-bottom: 15px; }
-        label { display: inline-block; width: 120px; vertical-align: top; }
-        input, select, textarea { width: 250px; padding: 5px; }
-        textarea { height: 80px; resize: vertical; }
-        .error { color: red; font-size: 14px; margin-top: 5px; }
-        ul { color: red; list-style: none; padding: 0; }
-        button { padding: 8px 20px; background: #4CAF50; color: white; border: none; cursor: pointer; }
-    </style>
-</head>
-<body>
-    <h1>Create New Book</h1>
+@extends('layouts.app')
 
-    {{-- Exibe erros de validação --}}
+@section('title', 'Adicionar Livro')
+
+@section('content')
+<div class="panel" style="max-width:560px; margin:0 auto;">
+    <h1 class="page-title"><i class="fa-solid fa-book-medical"></i> Adicionar Livro</h1>
+
     @if ($errors->any())
-        <div class="error">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
+        <ul class="error-list">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     @endif
 
-    {{-- FORMULÁRIO COM enctype para upload de arquivos --}}
-    <form action="/users/books" method="POST" enctype="multipart/form-data">
+    <form action="/users/books" method="POST" enctype="multipart/form-data" novalidate>
         @csrf
 
-        <div>
-            <label for="name">Name *:</label>
-            <input type="text" name="name" id="name" value="{{ old('name') }}" required>
+        <div class="form-group">
+            <label for="name">Título <span style="color:var(--color-danger);">*</span></label>
+            <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Nome do livro" required>
         </div>
 
-        <div>
-            <label for="synopsis">Synopsis:</label>
-            <textarea name="synopsis" id="synopsis" placeholder="Brief summary of the book">{{ old('synopsis') }}</textarea>
+        <div class="form-group">
+            <label>Capa</label>
+            <div class="image-preview-row">
+                <div class="image-preview-box">
+                    <span>Pré-visualização</span>
+                    <img id="coverPreview" src="" alt="Pré-visualização" style="display:none;">
+                    <div class="no-image" id="coverPreviewPlaceholder"><i class="fa-solid fa-image"></i></div>
+                </div>
+            </div>
+            <label for="cover" class="file-input-label">
+                <i class="fa-solid fa-upload"></i> Escolher capa
+            </label>
+            <input type="file" name="cover" id="cover" accept="image/png, image/jpeg, image/gif"
+                   onchange="previewImageFile(this, 'coverPreview', 'coverPreviewPlaceholder')">
         </div>
 
-        <div>
-            <label for="passage">Passage:</label>
-            <textarea name="passage" id="passage" placeholder="A notable excerpt">{{ old('passage') }}</textarea>
+        <div class="form-group">
+            <label>Avaliação</label>
+            <div id="ratingStars" class="stars-input">
+                <i></i><i></i><i></i><i></i><i></i>
+                <span class="rating-value-label" id="ratingStarsLabel">0.0</span>
+            </div>
+            <input type="hidden" name="rating" id="rating" value="{{ old('rating', 0) }}">
         </div>
 
-        <div>
-            <label for="review">Review:</label>
-            <textarea name="review" id="review" placeholder="Your personal review">{{ old('review') }}</textarea>
+        <div class="form-group">
+            <label for="synopsis">Sinopse</label>
+            <textarea name="synopsis" id="synopsis" placeholder="Do que se trata o livro?">{{ old('synopsis') }}</textarea>
         </div>
 
-        <div>
-            <label for="rating">Rating:</label>
-            <select name="rating" id="rating">
-                @foreach (['0.5', '1.0', '1.5', '2.0', '2.5', '3.0', '3.5', '4.0', '4.5', '5.0'] as $value)
-                    <option value="{{ $value }}" {{ old('rating') == $value ? 'selected' : '' }}>
-                        {{ $value }}
-                    </option>
-                @endforeach
-            </select>
+        <div class="form-group">
+            <label for="passage">Passagem marcante</label>
+            <textarea name="passage" id="passage" placeholder="Um trecho que marcou você">{{ old('passage') }}</textarea>
         </div>
 
-        <div>
-            <label for="cover">Cover Image:</label>
-            <input type="file" name="cover" id="cover" accept="image/*">
-            <small style="display:block; margin-left:120px; color:#666;">Accepted formats: JPG, PNG, GIF (max 2MB)</small>
+        <div class="form-group">
+            <label for="review">Review</label>
+            <textarea name="review" id="review" placeholder="Sua opinião sobre o livro">{{ old('review') }}</textarea>
         </div>
 
-        <button type="submit">Create Book</button>
+        <div style="display:flex; gap:0.75rem; margin-top:1.5rem;">
+            <button type="submit" class="btn btn-primary" style="flex:1;">
+                <i class="fa-solid fa-floppy-disk"></i> Salvar Livro
+            </button>
+            <a href="/users/dashboard" class="btn btn-outline">Cancelar</a>
+        </div>
     </form>
-</body>
-</html>
+</div>
+
+@push('scripts')
+<script>
+    initStarInput('ratingStars', 'rating', {{ (float) old('rating', 0) }});
+</script>
+@endpush
+@endsection

@@ -13,25 +13,30 @@ Route::get('login', [LoginController::class, 'login_form']);
 Route::post('login', [LoginController::class, 'login']);
 
 Route::controller(UserController::class)->prefix('users')->group(function () {
-    Route::get('/', 'show');
-    Route::get('{id}', 'search')->whereNumber('id');
     Route::get('create', 'create');
     Route::post('/', 'store');
-    Route::post('edit', 'edit');
-    Route::post('delete', 'delete');
 });
 
 Route::middleware('auth')->prefix('users')->group(function () {
     Route::post('logout', [LoginController::class, 'logout']);
+    Route::controller(UserController::class)->group(function () {
+        Route::get('/', 'show');
+        Route::get('{id}', 'search')->whereNumber('id');
+        Route::get('edit/{id}', 'edit')->whereNumber('id');
+        Route::put('edit/{id}', 'update')->whereNumber('id');
+        Route::delete('delete/{id}', 'delete')->whereNumber('id');
+    });
+
     Route::get('dashboard', function () {
         return view('dashboard');
     });
+
     Route::controller(BookController::class)->prefix('books')->group(function () {
-        Route::get('/', 'show');
         Route::get('{id}', 'search')->whereNumber('id');
         Route::get('create', 'create');
         Route::post('/', 'store');
-        Route::post('edit', 'edit');
-        Route::post('delete', 'delete');
+        Route::get('edit/{id}', 'edit')->whereNumber('id');
+        Route::put('edit/{id}', 'update')->whereNumber('id');
+        Route::delete('delete/{id}', 'delete')->whereNumber('id');
     });
 });

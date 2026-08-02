@@ -1,57 +1,59 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create User</title>
-    <style>
-        body { font-family: Arial, sans-serif; max-width: 400px; margin: 50px auto; }
-        div { margin-bottom: 15px; }
-        label { display: inline-block; width: 120px; }
-        input { width: 200px; padding: 5px; }
-        .error { color: red; font-size: 14px; margin-top: 5px; }
-        ul { color: red; list-style: none; padding: 0; }
-        button { padding: 8px 20px; background: #4CAF50; color: white; border: none; cursor: pointer; }
-    </style>
-</head>
-<body>
-    <h1>Create New User</h1>
+@extends('layouts.app')
 
-    {{-- Exibe os erros de validação, se houver --}}
+@section('title', 'Criar Conta')
+
+@section('content')
+<div class="auth-panel panel">
+    <h1 class="page-title"><i class="fa-solid fa-user-plus"></i> Criar Conta</h1>
+
     @if ($errors->any())
-        <div class="error">
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
+        <ul class="error-list">
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
     @endif
 
-    {{-- Formulário de cadastro --}}
-    <form action="/users" method="POST">
-        @csrf {{-- TOKEN CSRF OBRIGATÓRIO --}}
+    <form action="/users" method="POST" novalidate>
+        @csrf
 
-        <div>
-            <label for="name">Name:</label>
-            <input type="text" name="name" id="name" value="{{ old('name') }}" required>
+        <div class="form-group">
+            <label for="name">Nome</label>
+            <input type="text" name="name" id="name" value="{{ old('name') }}" placeholder="Seu nome completo" required autofocus>
         </div>
 
-        <div>
-            <label for="email">Email:</label>
-            <input type="email" name="email" id="email" value="{{ old('email') }}" required>
+        <div class="form-group">
+            <label for="email">E-mail</label>
+            <input type="email" name="email" id="email" value="{{ old('email') }}" placeholder="seu@email.com" required>
         </div>
 
-        <div>
-            <label for="password">Password:</label>
-            <input type="password" name="password" id="password" required>
+        <div class="form-group">
+            <label for="password">Senha</label>
+            <div class="password-wrap">
+                <input type="password" name="password" id="password" placeholder="Mínimo 8 caracteres" required minlength="8">
+                <button type="button" class="toggle-eye" onclick="togglePasswordVisibility('password', this)">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
         </div>
 
-        <div>
-            <label for="password_confirmation">Confirm Password:</label>
-            <input type="password" name="password_confirmation" id="password_confirmation" required>
+        <div class="form-group">
+            <label for="password_confirmation">Confirmar Senha</label>
+            <div class="password-wrap">
+                <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Repita a senha" required minlength="8">
+                <button type="button" class="toggle-eye" onclick="togglePasswordVisibility('password_confirmation', this)">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
         </div>
 
-        <button type="submit">Create</button>
+        <button type="submit" class="btn btn-primary btn-block">
+            <i class="fa-solid fa-user-plus"></i> Criar Conta
+        </button>
     </form>
-    <a href="http://127.0.0.1:8000/login">Login</a>
-</body>
-</html>
+
+    <p class="form-footer-link">
+        Já tem uma conta? <a href="/login">Entrar</a>
+    </p>
+</div>
+@endsection

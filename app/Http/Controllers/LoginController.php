@@ -31,8 +31,8 @@ class LoginController extends Controller {
     }
 
     public function logout () {
-        if (Auth::logout()) {
-            return redirect('/login');
-        }
+        Auth::logout();
+        
+        return redirect('/login');
     }
 }
