@@ -14,7 +14,7 @@
         </ul>
     @endif
 
-    <form action="/users/edit/{{ $user->id }}" method="POST" enctype="multipart/form-data" novalidate>
+    <form action="/users/edit/{{ $user->id }}" method="POST" enctype="multipart/form-data" novalidate class="js-validate">
         @csrf
         @method('PUT')
 
@@ -38,7 +38,7 @@
             <label for="photo" class="file-input-label">
                 <i class="fa-solid fa-upload"></i> Escolher nova foto
             </label>
-            <input type="file" name="photo" id="photo" accept="image/png, image/jpeg"
+            <input type="file" name="photo" id="photo" accept="image/png, image/jpeg" data-max-size-mb="2"
                    onchange="previewImageFile(this, 'photoPreview', 'photoPreviewPlaceholder')">
         </div>
 
@@ -65,7 +65,7 @@
         <div class="form-group">
             <label for="password_confirmation">Confirmar nova senha</label>
             <div class="password-wrap">
-                <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Repita a nova senha" minlength="8">
+                <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Repita a nova senha" minlength="8" data-match="password">
                 <button type="button" class="toggle-eye" onclick="togglePasswordVisibility('password_confirmation', this)">
                     <i class="fa-solid fa-eye"></i>
                 </button>

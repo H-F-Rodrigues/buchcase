@@ -6,10 +6,13 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\BookController;
 
 Route::get('/', function () {
+    if (auth()->check()) {
+        return redirect('/users/dashboard');
+    }
     return redirect('/login');
 });
 
-Route::get('login', [LoginController::class, 'login_form']);
+Route::get('login', [LoginController::class, 'login_form'])->name('login');
 Route::post('login', [LoginController::class, 'login']);
 
 Route::controller(UserController::class)->prefix('users')->group(function () {
@@ -39,4 +42,11 @@ Route::middleware('auth')->prefix('users')->group(function () {
         Route::put('edit/{id}', 'update')->whereNumber('id');
         Route::delete('delete/{id}', 'delete')->whereNumber('id');
     });
+});
+
+Route::fallback(function () {
+    if (auth()->check()) {
+        return redirect('/users/dashboard');
+    }
+    return redirect('/login');
 });

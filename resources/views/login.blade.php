@@ -14,7 +14,7 @@
         </ul>
     @endif
 
-    <form action="/login" method="POST" novalidate>
+    <form action="/login" method="POST" novalidate class="js-validate">
         @csrf
 
         <div class="form-group">

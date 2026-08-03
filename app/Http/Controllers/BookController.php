@@ -65,7 +65,7 @@ class BookController extends Controller {
 
         $book = Book::create($data);
 
-        return redirect('users/books')->with('success', 'Book created successfully!');
+        return redirect('users/dashboard')->with('success', 'Book created successfully!');
     }
 
     public function edit($id) {

@@ -14,7 +14,7 @@
         </ul>
     @endif
 
-    <form action="/users" method="POST" novalidate>
+    <form action="/users" method="POST" novalidate class="js-validate">
         @csrf
 
         <div class="form-group">
@@ -40,7 +40,7 @@
         <div class="form-group">
             <label for="password_confirmation">Confirmar Senha</label>
             <div class="password-wrap">
-                <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Repita a senha" required minlength="8">
+                <input type="password" name="password_confirmation" id="password_confirmation" placeholder="Repita a senha" required minlength="8" data-match="password">
                 <button type="button" class="toggle-eye" onclick="togglePasswordVisibility('password_confirmation', this)">
                     <i class="fa-solid fa-eye"></i>
                 </button>

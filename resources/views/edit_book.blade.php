@@ -14,7 +14,7 @@
         </ul>
     @endif
 
-    <form action="/users/books/edit/{{ $book->id }}" method="POST" enctype="multipart/form-data" novalidate>
+    <form action="/users/books/edit/{{ $book->id }}" method="POST" enctype="multipart/form-data" novalidate class="js-validate">
         @csrf
         @method('PUT')
 
@@ -43,7 +43,7 @@
             <label for="cover" class="file-input-label">
                 <i class="fa-solid fa-upload"></i> Escolher nova capa
             </label>
-            <input type="file" name="cover" id="cover" accept="image/png, image/jpeg, image/gif"
+            <input type="file" name="cover" id="cover" accept="image/png, image/jpeg, image/gif" data-max-size-mb="2"
                    onchange="previewImageFile(this, 'coverPreview', 'coverPreviewPlaceholder')">
         </div>
 
