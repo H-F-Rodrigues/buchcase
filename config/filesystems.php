@@ -40,7 +40,13 @@ return [
 
         'public' => [
             'driver' => env('PUBLIC_DISK_DRIVER', 'local'),
-            'root' => storage_path('app/public'),
+            // 'root' só faz sentido pro driver local (pasta física no servidor).
+            // Se deixarmos fixo quando o driver é s3, ele vira um prefixo dentro
+            // do bucket (ex: "/var/www/html/storage/app/public/covers/xxx.jpg"),
+            // que é o bug que estava quebrando as URLs no R2.
+            'root' => env('PUBLIC_DISK_DRIVER', 'local') === 'local'
+                ? storage_path('app/public')
+                : '',
             // Se PUBLIC_DISK_DRIVER=local, usa APP_URL/storage (o link simbólico).
             // Se PUBLIC_DISK_DRIVER=s3 (ex: Backblaze B2), usa AWS_URL (a URL pública do bucket).
             'url' => env('PUBLIC_DISK_DRIVER', 'local') === 's3'
