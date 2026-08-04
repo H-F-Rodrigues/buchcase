@@ -83,7 +83,14 @@ class UserController extends Controller {
                 'max:255',
                 \Illuminate\Validation\Rule::unique('users')->ignore($user->id),
             ],
-            'password' => 'nullable|min:8|confirmed',
+            'password' => [
+                'required',
+                'confirmed',               // exige campo password_confirmation
+                Password::min(8)           // mínimo 8 caracteres
+                    ->mixedCase()          // exige maiúscula e minúscula
+                    ->numbers()            // exige pelo menos um número
+                    ->symbols(),           // exige pelo menos um caractere especial
+            ],
             'photo' => 'nullable|image|mimes:jpeg,png|max:2048'
         ]);
 
