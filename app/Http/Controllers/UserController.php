@@ -43,17 +43,22 @@ class UserController extends Controller {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|min:8|confirmed',
+            'password' => [
+                'required',
+                'confirmed',               // exige campo password_confirmation
+                Password::min(8)           // mínimo 8 caracteres
+                    ->mixedCase()          // exige maiúscula e minúscula
+                    ->numbers()            // exige pelo menos um número
+                    ->symbols(),           // exige pelo menos um caractere especial
+            ],
         ]);
 
-        if (User::create($validated)) {
-            if (Auth::attempt($validated)) {
-                $request->session()->regenerate();
-                return redirect()->intended('/users/dashboard');
-            }
-        }
+        $user = User::create($validated);
 
-        return redirect('/users')->with('success', 'User created successfully!');
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect()->intended('/users/dashboard');
     }
 
     public function edit($id) {
