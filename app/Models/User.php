@@ -54,7 +54,7 @@ class User extends Authenticatable
     }
 
     public function setNameAttribute($value) {
-        $this->attributes['name'] = strtoupper($value);
+        $this->attributes['name'] = mb_strtoupper($value, 'UTF-8');
     }
 
     public function setEmailAttribute($value) {
