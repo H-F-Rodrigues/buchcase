@@ -24,7 +24,7 @@
                 <div class="image-preview-box">
                     <span>Atual</span>
                     @if($user->photo)
-                        <img src="{{ asset('storage/' . $user->photo) }}" alt="Foto atual">
+                        <img src="{{ public_file_url($user->photo) }}" alt="Foto atual">
                     @else
                         <div class="no-image"><i class="fa-solid fa-user"></i></div>
                     @endif

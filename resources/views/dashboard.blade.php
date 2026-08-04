@@ -48,7 +48,7 @@
 
                 <a href="/users/books/{{ $book->id }}" class="book-cover-link">
                     @if($book->cover)
-                        <img src="{{ asset('storage/' . $book->cover) }}" alt="{{ $book->name }}" class="book-cover">
+                        <img src="{{ public_file_url($book->cover) }}" alt="{{ $book->name }}" class="book-cover">
                     @else
                         <div class="book-cover-placeholder"><i class="fa-solid fa-book"></i></div>
                     @endif

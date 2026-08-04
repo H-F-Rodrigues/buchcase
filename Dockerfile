@@ -26,7 +26,7 @@ RUN composer install --no-interaction --optimize-autoloader --no-dev
 
 # Cria o link simbólico para storage (resolve o problema das imagens)
 # --force evita que o comando pergunte se já existe
-RUN rm -rf public/storage && ln -s /var/www/html/storage/app/public public/storage
+RUN php artisan storage:link
 
 # Ajusta permissões das pastas que o Laravel precisa escrever
 RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache \

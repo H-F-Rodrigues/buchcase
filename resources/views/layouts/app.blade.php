@@ -659,7 +659,7 @@
 
                 <span class="nav-user">
                     @if(auth()->user()->photo)
-                        <img src="{{ asset('storage/' . auth()->user()->photo) }}" alt="{{ auth()->user()->name }}">
+                        <img src="{{ public_file_url(auth()->user()->photo) }}" alt="{{ auth()->user()->name }}">
                     @else
                         <span class="avatar-placeholder"><i class="fa-solid fa-user"></i></span>
                     @endif

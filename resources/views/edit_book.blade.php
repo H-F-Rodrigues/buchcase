@@ -29,7 +29,7 @@
                 <div class="image-preview-box">
                     <span>Atual</span>
                     @if($book->cover)
-                        <img src="{{ asset('storage/' . $book->cover) }}" alt="Capa atual">
+                        <img src="{{ public_file_url($book->cover) }}" alt="Capa atual">
                     @else
                         <div class="no-image"><i class="fa-solid fa-book"></i></div>
                     @endif

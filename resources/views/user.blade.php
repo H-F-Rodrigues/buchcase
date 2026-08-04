@@ -6,7 +6,7 @@
 <div class="panel" style="margin-bottom:2rem;">
     <div style="display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap;">
         @if($user->photo)
-            <img src="{{ asset('storage/' . $user->photo) }}" alt="{{ $user->name }}"
+            <img src="{{ public_file_url($user->photo) }}" alt="{{ $user->name }}"
                  style="width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid var(--color-gold);box-shadow:var(--shadow);">
         @else
             <span style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg, var(--color-primary), var(--color-primary-light));color:var(--color-gold-light);display:flex;align-items:center;justify-content:center;font-size:2.2rem;">
@@ -36,7 +36,7 @@
             <div class="book-card">
                 <a href="/users/books/{{ $book->id }}" class="book-cover-link">
                     @if($book->cover)
-                        <img src="{{ asset('storage/' . $book->cover) }}" alt="{{ $book->name }}" class="book-cover">
+                        <img src="{{ public_file_url($book->cover) }}" alt="{{ $book->name }}" class="book-cover">
                     @else
                         <div class="book-cover-placeholder"><i class="fa-solid fa-book"></i></div>
                     @endif

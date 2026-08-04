@@ -24,7 +24,7 @@
                 <li data-search="{{ strtolower($user->name . ' ' . $user->email) }}">
                     <div style="display:flex; align-items:center; gap:0.85rem;">
                         @if($user->photo)
-                            <img src="{{ asset('storage/' . $user->photo) }}" alt="{{ $user->name }}"
+                            <img src="{{ public_file_url($user->photo) }}" alt="{{ $user->name }}"
                                  style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--color-gold);">
                         @else
                             <span class="avatar-placeholder" style="width:42px;height:42px;border-radius:50%;background:var(--color-primary);color:#fff;display:flex;align-items:center;justify-content:center;">

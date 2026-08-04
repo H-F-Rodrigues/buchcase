@@ -7,7 +7,7 @@
     <div class="book-detail">
         <div class="book-detail-cover">
             @if($book->cover)
-                <img src="{{ asset('storage/' . $book->cover) }}" alt="{{ $book->name }}">
+                <img src="{{ public_file_url($book->cover) }}" alt="{{ $book->name }}">
             @else
                 <div class="book-cover-placeholder" style="width:240px; aspect-ratio:2/3; border-radius:12px;">
                     <i class="fa-solid fa-book" style="font-size:3rem;"></i>
