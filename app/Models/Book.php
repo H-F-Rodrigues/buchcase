@@ -64,7 +64,7 @@ class Book extends Model
     }
 
     public function setCoverAttribute($value) {
-        $this->attributes['cover'] = strtolower($value);
+        $this->attributes['cover'] = $value;
     }
 
     public function setUserIdAttribute($value) {

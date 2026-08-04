@@ -66,6 +66,6 @@ class User extends Authenticatable
     }
 
     public function setPhotoAttribute($value) {
-        $this->attributes['photo'] = strtolower($value);
+        $this->attributes['photo'] = $value;
     }
 }
